@@ -5,6 +5,7 @@ import getpass
 import requests
 import argparse
 from pathlib import Path
+from version import VERSION
 from colorama import Fore, Style, init
 from platformdirs import user_config_dir
 
@@ -21,7 +22,7 @@ def banner():
 """)
 
     print(Fore.GREEN + "       Subdomain Discovery Tool")
-    print(Fore.YELLOW + "              v1.0.0")
+    print(Fore.YELLOW + f"              v{VERSION}")
     print()
 
 #-----------------------------------------------------------------------------------------------------
@@ -56,12 +57,14 @@ def load_api_key():
 # --------------------------------------------------------------------------------
 #Validating the domain name entered by the user
 def validate_domain(value):
-    if str(value) and "." in str(value) and " " not in str(value):
+    value = str(value).strip()
+
+    if value and "." in str(value) and " " not in str(value):
         return value.strip()
-    else:
-        raise argparse.ArgumentTypeError(
-            f"Please enter a valid domain name. For example, 'example.com' is acceptable."
-        )
+    
+    raise argparse.ArgumentTypeError(
+        f"Please enter a valid domain name. For example, 'example.com' is acceptable."
+    )
 
 
 #-----------------------------------------------------------------------------------
@@ -76,7 +79,7 @@ parser.add_argument(
     "-o", "--output", help="Output file to save the results (optional).", default=None
 )
 parser.add_argument(
-    "-v", "--version", help="Tell the version of this tool", action="version", version="Recon v1.0.0"
+    "-v", "--version", help="Tell the version of this tool", action="version", version=f"Recon v{VERSION}"
 )
 parser.add_argument("-t", "--timeout", type=int, help="Timeout for the API request (optional).", default=20)
 
