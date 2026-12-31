@@ -48,7 +48,7 @@ jobs:
         env:
           RECON_VERSION: ${{ github.ref_name }}
         run: |
-          python -c "import os; from pathlib import Path; v=os.environ['RECON_VERSION'].removeprefix('v'); Path('version.py').write_text(f'VERSION = \"{v}\"\n', encoding='utf-8')"
+          python scripts/set_version.py
 
       - name: Build executable
         run: |
